@@ -16,7 +16,7 @@ Takes one approved source into the knowledgebase (`kenmclennan/engineering-pract
 [ plan ] -> [ review-plan ] -> [ write ] -> [ check ] -> [ cold-read ] -> [ review ] -> [ open-pr ] -> [ poll-ci ] -> [ watch-ci ] -> {{ await-merge }} -> ([ completed ])
    |           |  changes -> plan     ^  broken        |  unclear -> write      |  rejected -> write
    |           |  escalate -> {{ escalate }}
-   |  nothing-to-add -> {{ confirm-skip }}  (changes -> plan | rejected -> ([ abandoned ]))
+   |  nothing-to-add -> {{ confirm-skip }}  (changes -> plan | rejected -> ([ completed ]))
    ({{ escalate }}: reached from check broken x3, or review-plan, cold-read or review past the rounds cap -> replan | rework (-> write) | abandoned)
 ```
 

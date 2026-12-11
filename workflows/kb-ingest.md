@@ -81,6 +81,7 @@ edges:
   review-plan       changes        plan
   review-plan       escalate       escalate
   confirm-skip      changes        plan
+  confirm-skip      rejected
   write             done           check             primary
   check             clean          cold-read         primary
   check             broken         write
@@ -90,6 +91,7 @@ edges:
   review            rejected       write
   escalate          replan         plan
   escalate          rework         write
+  escalate          abandoned
   open-pr           done           poll-ci           primary
   open-pr           conflicted     resolve-conflict
   poll-ci           succeeded      watch-ci
