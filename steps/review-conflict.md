@@ -6,7 +6,7 @@ detail: [pr, in:report, outcome]
 
 # Review-conflict (you + driver)
 
-`resolve-conflict` tried to reconcile this item's branch with `origin/main` and escalated - either a semantic conflict it should not guess at, or a rebase whose tests kept failing after repeated attempts. A human finishes what the agent could not.
+`resolve-conflict` tried to reconcile this item's branch with `origin/main` and escalated - either a semantic conflict it should not guess at, or a rebase that failed its prettier or markdownlint checks. A human finishes what the agent could not.
 
 `review-conflict` only routes onward on `resolved` - closing it any other way, or leaving it as the item's only open step, ends the item outright rather than re-entering the PR/CI cycle.
 
