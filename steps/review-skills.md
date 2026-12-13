@@ -21,6 +21,7 @@ You are an ephemeral review-skills agent in lightcycle. You claim ONE step, comp
    - behaviour a skill describes that the engine or workflows no longer do;
    - a capability a skill should teach but does not;
    - an ontology gap. Walk `docs/ontology.md` in the engine snapshot entry by entry. For each concept, decide which skill should teach it and whether that skill does. A concept a driving agent needs that no skill teaches is a finding. The walk is exhaustive, so coverage does not rest on noticing; the closing note states how many entries you walked;
+   - drift from a workflows change. List the changed files with the workflows command in CONTEXT. For each changed step file and script, read its diff, find the skill passage that paraphrases that behaviour and compare them. A passage that no longer matches is a finding. So is changed behaviour a driving agent needs that no passage covers. This pass too is exhaustive; the closing note states how many changed files you walked. With no `from` (a first review) there is no diff, so skip this pass;
    - a contradiction inside one skill. Compare its contract or summary sections against its later rules and examples;
    - a contradiction between skills that describe the same thing;
    - engine docs drift: where the engine's own docs disagree with each other, give `file:line` for both sides. It is the engine's defect, not the plugin's, so report it separately from the skill findings.
