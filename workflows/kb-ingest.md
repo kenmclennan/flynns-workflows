@@ -65,7 +65,7 @@ display:
   handle-feedback   Reading feedback
   resolve-conflict  Resolving conflict
   review-conflict   Resolve conflict
-  review-ci         CI needs a call
+  review-ci         Not converging: needs a call
   cleanup           Tidying up
   escalate          Ingest needs a call
 
