@@ -136,7 +136,7 @@ hooks:
   review_rounds_cap     cold-read    unclear           escalate
   review_rounds_cap     review       rejected          escalate
   review_rounds_cap     watch-ci     review-rework     review-ci
-  mention_token         await-merge  @lc
+  mention_token         await-merge  /lc
 
 signals:
   review-plan       review_rounds     changes
