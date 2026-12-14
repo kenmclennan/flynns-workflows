@@ -1,3 +1,6 @@
 # Permanent exclusions
 # Workflow files: their workspace and display blocks align columns by hand, and prettier folds those lines into one.
 workflows/*.md
+# Markdown test fixtures: they are test input and must keep their shape.
+scripts/tests/kb-fixtures/
+scripts/tests/kb-audit-fixtures/

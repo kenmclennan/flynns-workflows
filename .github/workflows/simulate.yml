@@ -103,7 +103,7 @@ jobs:
           node-version: "lts/*"
 
       - name: Check formatting with prettier
-        run: npx --yes prettier --check --prose-wrap=never 'steps/*.md' 'docs/*.md'
+        run: git ls-files -z '*.md' | xargs -0 npx --yes prettier --check --prose-wrap=never
 
       - name: Lint markdown with markdownlint-cli2
-        run: npx --yes markdownlint-cli2 'steps/*.md' 'workflows/*.md' 'docs/*.md'
+        run: npx --yes markdownlint-cli2 '**/*.md'

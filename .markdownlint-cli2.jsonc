@@ -4,5 +4,12 @@
     "MD013": false,
     "MD060": false
   },
-  "ignores": ["**/.worktrees/**", "**/node_modules/**"]
+  "ignores": [
+    "**/.worktrees/**",
+    "**/node_modules/**",
+    // Permanent exclusions
+    // Markdown test fixtures: they are test input and must keep their shape.
+    "scripts/tests/kb-fixtures/**",
+    "scripts/tests/kb-audit-fixtures/**"
+  ]
 }
