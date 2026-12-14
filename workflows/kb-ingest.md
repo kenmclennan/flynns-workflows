@@ -117,6 +117,8 @@ disposition:
   merged     completed
   rejected   abandoned
   abandoned  abandoned
+  done       completed
+  reviewed   completed
 
 hooks:
   pr_merge              await-merge  merged

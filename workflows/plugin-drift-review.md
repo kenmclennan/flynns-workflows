@@ -44,3 +44,8 @@ edges:
   review-skills     clean
   review-findings   reviewed
   review-findings   abandoned
+
+disposition:
+  clean      completed
+  reviewed   completed
+  abandoned  abandoned

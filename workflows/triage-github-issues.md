@@ -38,3 +38,7 @@ edges:
   record-raised  recorded  triage  primary
   triage         triaged
   triage         abandoned
+
+disposition:
+  triaged    completed
+  abandoned  abandoned
