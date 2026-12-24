@@ -37,7 +37,6 @@ class MeasureTests(unittest.TestCase):
                 "unresolved-link: topic-b/one.md",
                 "unreachable-doc: topic-a/orphan.md",
                 "island-topic: island",
-                "related-overflow: topic-a",
                 "addresses-unresolved: topic-a/dangling.md",
                 "addresses-unlisted: topic-a/problem-z.md",
                 "addresses-unaddressed: topic-a/problem-x.md",
@@ -50,17 +49,12 @@ class MeasureTests(unittest.TestCase):
 
     def test_grouped_lines_name_example_paths(self):
         lines = self.defect_lines(self.measure("defects"))
-        overflow = [l for l in lines if l.startswith("related-overflow:")]
         cited = [l for l in lines if l.startswith("citation-without-link:")]
-        self.assertEqual(len(overflow), 1)
-        self.assertIn("topic-a/related.md", overflow[0])
-        self.assertIn("1 doc(s) have more than 8 Related entries", overflow[0])
         self.assertEqual(len(cited), 1)
         self.assertIn("topic-b/one.md", cited[0])
 
     def test_per_file_flag_restores_one_line_per_file(self):
         lines = self.defect_lines(self.measure("defects", KB_AUDIT_PER_FILE="1"))
-        self.assertIn("related-overflow: topic-a/related.md - 9 Related entries, more than 8", lines)
         self.assertTrue([l for l in lines if l.startswith("citation-without-link: topic-b/one.md")])
 
     def test_angle_bracket_and_nested_links_and_claude_md_are_not_false_positives(self):
@@ -85,7 +79,7 @@ class MeasureTests(unittest.TestCase):
         self.assertFalse([l for l in self.defect_lines(out) if l.startswith("stale:")])
 
     KINDS = {
-        "unresolved-link", "unreachable-doc", "island-topic", "related-overflow", "uncited-reference",
+        "unresolved-link", "unreachable-doc", "island-topic", "uncited-reference",
         "citation-without-link", "stale", "index-count", "addresses-unresolved", "addresses-unlisted",
         "addresses-unaddressed",
     }
@@ -161,13 +155,13 @@ class IndexCountTests(unittest.TestCase):
 
 class GroupingTests(unittest.TestCase):
     def test_groups_per_topic_with_five_examples(self):
-        defects = [("related-overflow", "t1/d%d.md" % i, "x") for i in range(7)] + [("related-overflow", "t2/d.md", "x"), ("stale", "t1/s.md", "x")]
+        defects = [("citation-without-link", "t1/d%d.md" % i, "x") for i in range(7)] + [("citation-without-link", "t2/d.md", "x"), ("stale", "t1/s.md", "x")]
         grouped = kb_audit.group_by_topic(defects)
         self.assertEqual(grouped[0], ("stale", "t1/s.md", "x"))
-        self.assertEqual(grouped[1][:2], ("related-overflow", "t1"))
+        self.assertEqual(grouped[1][:2], ("citation-without-link", "t1"))
         self.assertTrue(grouped[1][2].startswith("7 doc(s)"))
         self.assertEqual(grouped[1][2].split("e.g. ")[1].split(", "), ["t1/d%d.md" % i for i in range(5)])
-        self.assertEqual(grouped[2][:2], ("related-overflow", "t2"))
+        self.assertEqual(grouped[2][:2], ("citation-without-link", "t2"))
         self.assertTrue(grouped[2][2].startswith("1 doc(s)"))
 
     def test_root_files_group_under_root(self):
