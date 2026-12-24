@@ -21,7 +21,7 @@ You are an ephemeral cold-read agent in lightcycle. You claim ONE step, complete
    - a claim stronger than the evidence shown
    - a lean one way where the doc should let the reader weigh it
    - a missing example or missing context
-   - a `Related` entry that does not say why to follow it
+   - an entry in `## Related` or `## Also of interest` that does not say why to follow it
 
    The criteria are the knowledgebase's `CLAUDE.md` sections "Writing a concept doc" and "Links are for exploring"; do not restate them.
 

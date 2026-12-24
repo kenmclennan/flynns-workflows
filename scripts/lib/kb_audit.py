@@ -17,9 +17,7 @@ import workflow_config
 RESERVED = ("index.md", "log.md")
 HEADING = re.compile(r"^#+\s+(.*)$")
 BACKTICKED_MD = re.compile(r"`([^`\s]+\.md)`")
-GROUPED = ("related-overflow", "citation-without-link")
-RELATED_MAX = 8
-RELATED = re.compile(r"^##[ \t]+Related[ \t]*$(.*?)(?=^##[ \t]|\Z)", re.M | re.S)
+GROUPED = ("citation-without-link",)
 RESPONDS = re.compile(r"^##[ \t]+What responds to it[ \t]*$(.*?)(?=^##[ \t]|\Z)", re.M | re.S)
 EXAMPLES = 5
 MD_ERROR = re.compile(r"^(?:\./)?(\S[^:]*\.md):\d+")
@@ -140,13 +138,6 @@ def topic_of(path):
     return parts[0]
 
 
-def related_count(body):
-    section = RELATED.search(body)
-    if not section:
-        return 0
-    return sum(1 for line in section.group(1).split("\n") if re.match(r"^[-*][ \t]", line))
-
-
 def responds_targets(path, body):
     section = RESPONDS.search(body)
     if not section:
@@ -171,7 +162,6 @@ def load(root):
             "sources": source_resources(front or ""),
             "links": links,
             "addresses": address_paths(front or ""),
-            "related": related_count(body),
             "responds": responds_targets(path, body),
         }
     return docs
@@ -280,10 +270,6 @@ def measure(root, today):
     for topic in islands:
         out.append(("island-topic", topic, "no link in or out to another topic"))
 
-    for path, doc in docs.items():
-        if is_concept(path, excluded) and doc["related"] > RELATED_MAX:
-            out.append(("related-overflow", path, "%d Related entries, more than %d" % (doc["related"], RELATED_MAX)))
-
     out.extend(addresses_defects(docs, excluded))
 
     cited = set()
@@ -334,10 +320,7 @@ def group_by_topic(defects, cap=EXAMPLES):
             rest.append(defect)
     for (kind, topic), paths in sorted(groups.items()):
         paths = sorted(paths)
-        if kind == "related-overflow":
-            detail = "%d doc(s) have more than %d Related entries" % (len(paths), RELATED_MAX)
-        else:
-            detail = "%d doc(s) cite a references/ file without linking it" % len(paths)
+        detail = "%d doc(s) cite a references/ file without linking it" % len(paths)
         rest.append((kind, topic, "%s; e.g. %s" % (detail, ", ".join(paths[:cap]))))
     return rest
 
